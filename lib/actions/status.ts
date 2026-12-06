@@ -1,0 +1,33 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { requireAdmin } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+
+const ORDER_STATUSES = ["new", "confirmed", "packed", "delivered", "cancelled"];
+const MESSAGE_STATUSES = ["new", "read", "archived"];
+
+export async function updateOrderStatus(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const status = String(formData.get("status") ?? "");
+  if (!id || !ORDER_STATUSES.includes(status)) redirect("/admin/orders");
+
+  const supabase = await createClient();
+  await supabase.from("orders").update({ status }).eq("id", id);
+  revalidatePath("/admin/orders");
+  redirect("/admin/orders");
+}
+
+export async function updateMessageStatus(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const status = String(formData.get("status") ?? "");
+  if (!id || !MESSAGE_STATUSES.includes(status)) redirect("/admin/messages");
+
+  const supabase = await createClient();
+  await supabase.from("messages").update({ status }).eq("id", id);
+  revalidatePath("/admin/messages");
+  redirect("/admin/messages");
+}

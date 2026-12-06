@@ -1,0 +1,210 @@
+{
+  "products": [
+    [
+      "Training Day Tee",
+      "tee",
+      "#f06c9b",
+      399,
+      [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    ],
+    [
+      "Squad Performance Tee",
+      "graphic",
+      "#2f48e0",
+      499,
+      [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    ],
+    [
+      "Heavy Lift Hoodie",
+      "hoodie",
+      "#5f8f6e",
+      1099,
+      [
+        "M",
+        "L",
+        "XL"
+      ]
+    ],
+    [
+      "Warm Up Sweatshirt",
+      "sweat",
+      "#9db8e0",
+      899,
+      [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    ],
+    [
+      "Rapid Dry Tank",
+      "tank",
+      "#e24869",
+      449,
+      [
+        "S",
+        "M",
+        "L"
+      ]
+    ],
+    [
+      "Flex Training Shorts",
+      "shorts",
+      "#6f97c4",
+      599,
+      [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    ],
+    [
+      "Everyday Training Joggers",
+      "jogger",
+      "#a8a39a",
+      799,
+      [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    ],
+    [
+      "Squad Gym Duffel",
+      "tote",
+      "#d94b45",
+      699,
+      [
+        "M",
+        "L"
+      ]
+    ],
+    [
+      "Core Cotton Tee",
+      "tee",
+      "#22202a",
+      399,
+      [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    ],
+    [
+      "Oversized Pump Cover",
+      "graphic",
+      "#8a63d2",
+      549,
+      [
+        "M",
+        "L",
+        "XL"
+      ]
+    ],
+    [
+      "Recovery Zip Hoodie",
+      "hoodie",
+      "#2d4a73",
+      1199,
+      [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    ],
+    [
+      "Lightweight Run Shorts",
+      "shorts",
+      "#c9803f",
+      599,
+      [
+        "S",
+        "M",
+        "L"
+      ]
+    ],
+    [
+      "Performance Tank",
+      "tank",
+      "#20242c",
+      449,
+      [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    ]
+  ],
+  "cats": [
+    [
+      "Gym Tees",
+      "tee",
+      "#22202a",
+      "#f06c9b"
+    ],
+    [
+      "Graphic Training Tees",
+      "graphic",
+      "#e8e1d4",
+      "#2f48e0"
+    ],
+    [
+      "Hoodies",
+      "hoodie",
+      "#8a63d2",
+      "#5f8f6e"
+    ],
+    [
+      "Sweatshirts",
+      "sweat",
+      "#c9803f",
+      "#9db8e0"
+    ],
+    [
+      "Performance Tanks",
+      "tank",
+      "#20242c",
+      "#e24869"
+    ],
+    [
+      "Training Shorts",
+      "shorts",
+      "#2d4a73",
+      "#6f97c4"
+    ],
+    [
+      "Joggers",
+      "jogger",
+      "#33363f",
+      "#a8a39a"
+    ],
+    [
+      "Gym Bags",
+      "tote",
+      "#1f6f5c",
+      "#d94b45"
+    ],
+    [
+      "Caps",
+      "cap",
+      "#2b2b33",
+      "#d9bd8c"
+    ]
+  ]
+}

@@ -36,6 +36,7 @@ html {
 }
 
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--white);
   font-family: var(--font-body);
@@ -273,7 +274,7 @@ nav.scrolled {
 
 .nav-dropdown-menu {
   position: absolute;
-  top: calc(100% + 18px);
+  top: 100%;
   left: -18px;
   min-width: 190px;
   margin: 0;
@@ -302,6 +303,11 @@ nav.scrolled {
 
 .nav-dropdown details:not([open]) .nav-dropdown-menu {
   display: none;
+}
+
+li.nav-dropdown:hover > details:not([open]) > .nav-dropdown-menu,
+li.nav-dropdown:focus-within > details:not([open]) > .nav-dropdown-menu {
+  display: block;
 }
 
 .nav-cta {

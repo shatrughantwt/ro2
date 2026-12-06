@@ -1,0 +1,415 @@
+[
+  {
+    "id": "s0",
+    "cat": "Strength Training",
+    "date": "28 Nov 2026",
+    "min": 1,
+    "icon": "dumbbell",
+    "k": 0,
+    "title": "Your First 4 Weeks of Strength Training",
+    "blurb": "A simple plan to learn the main lifts and build a habit.",
+    "short": "Train three days a week, learn five basic movements, and add weight slowly once your form is steady.",
+    "intro": [
+      "Starting strength training can feel confusing because there are many programmes to choose from. In your first month, the goal is much simpler. Show up, learn the movements and finish each session feeling that you could come back.",
+      "This plan assumes you are healthy and new to lifting. If you have an injury or a medical condition, speak to a doctor before you begin."
+    ],
+    "secs": [
+      [
+        "The five movements to learn",
+        "Most full-body exercises fit into five patterns. Practising all of them gives you a balanced base.",
+        [
+          "Squat, such as a goblet squat",
+          "Hinge, such as a kettlebell deadlift",
+          "Push, such as an incline push-up",
+          "Pull, such as a dumbbell row",
+          "Carry, such as a farmer walk"
+        ]
+      ],
+      [
+        "How to plan your week",
+        "Pick three days with a rest day between them, for example Monday, Wednesday and Friday. Do two or three sets of each movement, with 8 to 12 repetitions in most exercises."
+      ],
+      [
+        "When to add weight",
+        "Finish each set with two or three good repetitions still left in you. When every set looks clean and feels easier, move up by the smallest step available."
+      ],
+      [
+        "Mistakes to avoid",
+        "Slow progress is normal and useful. These habits usually get in the way.",
+        [
+          "Adding weight while form is breaking down",
+          "Changing exercises every session",
+          "Training hard on very little sleep"
+        ]
+      ]
+    ],
+    "faqs": [
+      [
+        "How long should a session be?",
+        "About 40 to 50 minutes is enough, including a warm-up."
+      ],
+      [
+        "Is soreness a sign of a good workout?",
+        "No. Mild soreness is common when you start, but progress shows in better form and steadier lifts. Sharp pain is a reason to stop."
+      ]
+    ],
+    "ts": 1795804200000,
+    "dateISO": "2026-11-27T18:30:00.000Z"
+  },
+  {
+    "id": "s1",
+    "cat": "Nutrition",
+    "date": "24 Nov 2026",
+    "min": 1,
+    "icon": "bowl",
+    "k": 2,
+    "title": "Protein Made Simple for Busy People",
+    "blurb": "Easy ways to get protein into everyday meals.",
+    "short": "Include one protein food in every main meal, and keep one or two ready-to-eat options for busy days.",
+    "intro": [
+      "Protein helps your body repair and build muscle after training. You do not need special products to get it. Regular food covers the needs of many people.",
+      "Your requirement depends on your body, activity and health, so a dietitian is the right person to set a personal target."
+    ],
+    "secs": [
+      [
+        "Everyday protein foods",
+        "Choose what suits your diet, budget and taste.",
+        [
+          "Dal, chana, rajma and sprouts",
+          "Milk, curd and paneer",
+          "Soy chunks and tofu",
+          "Eggs, fish and chicken"
+        ]
+      ],
+      [
+        "Build it into your meals",
+        "Start with the meals you already eat. Add curd to lunch, sprouts to a snack, or eggs or paneer to breakfast. Small additions are easier to keep than a new diet."
+      ],
+      [
+        "Prepare for busy days",
+        "Boil chana or eggs in advance and keep curd in the fridge. Roasted chana travels well in a bag."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do I need protein powder?",
+        "Many people can manage with food alone. Powder is only a convenience, and a dietitian can tell you whether it suits you."
+      ],
+      [
+        "Should I eat protein right after training?",
+        "A normal meal within a few hours is fine for most people. Your intake across the whole day matters more."
+      ]
+    ],
+    "ts": 1795458600000,
+    "dateISO": "2026-11-23T18:30:00.000Z"
+  },
+  {
+    "id": "s2",
+    "cat": "Cardio",
+    "date": "20 Nov 2026",
+    "min": 1,
+    "icon": "watch",
+    "k": 1,
+    "title": "Walking or Running: Which Should You Start With?",
+    "blurb": "Pick the option you can repeat week after week.",
+    "short": "Start with brisk walking if you are new to exercise. Add short running intervals when walking feels comfortable.",
+    "intro": [
+      "Walking and running both train your heart and lungs. The better choice is the one you can repeat every week without getting hurt."
+    ],
+    "secs": [
+      [
+        "When walking is the better start",
+        "Walking puts less load on your joints and needs almost no preparation. It suits you if you have been inactive or are returning after a break."
+      ],
+      [
+        "How to move into running",
+        "Alternate one minute of easy running with two minutes of walking. Repeat for 20 minutes, and lengthen the running parts over several weeks."
+      ],
+      [
+        "Stay comfortable",
+        "A few simple checks help you keep going.",
+        [
+          "Wear shoes that fit well",
+          "Warm up with five minutes of easy walking",
+          "Increase weekly time gradually",
+          "Stop and get medical advice for chest pain or dizziness"
+        ]
+      ]
+    ],
+    "faqs": [
+      [
+        "How hard should it feel?",
+        "For most sessions, you should be able to speak in short sentences."
+      ],
+      [
+        "How often should I go?",
+        "Three days a week is a comfortable place to begin."
+      ]
+    ],
+    "ts": 1795113000000,
+    "dateISO": "2026-11-19T18:30:00.000Z"
+  },
+  {
+    "id": "s3",
+    "cat": "Mobility & Yoga",
+    "date": "17 Nov 2026",
+    "min": 1,
+    "icon": "mat",
+    "k": 3,
+    "title": "A 10-Minute Mobility Routine for Desk Workers",
+    "blurb": "Move your hips, back and shoulders between long sitting hours.",
+    "short": "A gentle 10-minute routine for your hips, upper back and shoulders is an easy way to break up long sitting hours.",
+    "intro": [
+      "Sitting for hours can leave your body feeling stiff. These moves need only a mat and a wall. Move slowly and stay within a comfortable range."
+    ],
+    "secs": [
+      [
+        "The 10-minute routine",
+        "Spend about two minutes on each move.",
+        [
+          "Cat and cow",
+          "Half-kneeling hip flexor stretch, both sides",
+          "Open book rotation, both sides",
+          "Wall slides",
+          "Slow bodyweight squats to a chair"
+        ]
+      ],
+      [
+        "When to do it",
+        "Choose a fixed moment, such as before work or after you shut your laptop. A short walk every hour also helps."
+      ],
+      [
+        "Know when to stop",
+        "A mild stretch is fine. Pain, numbness or tingling is not. Stop and speak to a doctor or physiotherapist."
+      ]
+    ],
+    "faqs": [
+      [
+        "Can I do this every day?",
+        "Yes, gentle mobility work can usually be done daily."
+      ],
+      [
+        "Do I need to be flexible first?",
+        "No. Start with a small range and let it improve with practice."
+      ]
+    ],
+    "ts": 1794853800000,
+    "dateISO": "2026-11-16T18:30:00.000Z"
+  },
+  {
+    "id": "s4",
+    "cat": "Motivation",
+    "date": "13 Nov 2026",
+    "min": 1,
+    "icon": "bottle",
+    "k": 4,
+    "title": "How to Stay Consistent When Motivation Drops",
+    "blurb": "Small rules that keep you training on low-energy days.",
+    "short": "Fix your training days, keep a 15-minute backup workout, and count the sessions you complete.",
+    "intro": [
+      "Motivation rises and falls. A routine that depends on feeling excited will often stop in a busy week. A few small rules make the next session easier to start."
+    ],
+    "secs": [
+      [
+        "Decide the time in advance",
+        "Put your sessions in your calendar like any other appointment. Keep your bag and shoes ready the night before."
+      ],
+      [
+        "Keep a backup workout",
+        "On a low day, do 15 minutes of easy work. For example, a short walk, a few squats and a few wall push-ups."
+      ],
+      [
+        "Track what you control",
+        "Mark every completed session. Body changes take time, while your attendance gives you feedback this week."
+      ]
+    ],
+    "faqs": [
+      [
+        "What if I miss a week?",
+        "Restart with an easier session. There is no need to make up for lost workouts."
+      ],
+      [
+        "Are rest days allowed?",
+        "Yes. Rest is part of a good training plan."
+      ]
+    ],
+    "ts": 1794508200000,
+    "dateISO": "2026-11-12T18:30:00.000Z"
+  },
+  {
+    "id": "s5",
+    "cat": "Strength Training",
+    "date": "10 Nov 2026",
+    "min": 1,
+    "icon": "kettle",
+    "k": 5,
+    "title": "Kettlebell Basics: Learn the Swing Safely",
+    "blurb": "Build the hip hinge first, then add speed.",
+    "short": "Learn the hip hinge first, practise kettlebell deadlifts, and only then start swinging.",
+    "intro": [
+      "The kettlebell swing is a fast movement powered by your hips. Learning it in steps helps you control the weight."
+    ],
+    "secs": [
+      [
+        "Step 1: Learn the hinge",
+        "Stand with soft knees and push your hips back while keeping your back neutral. Touching a wall behind you with your hips is a useful drill."
+      ],
+      [
+        "Step 2: Deadlift the kettlebell",
+        "Place the bell between your feet. Hinge, grip it and stand tall. Practise until each repetition feels the same."
+      ],
+      [
+        "Step 3: Swing",
+        "Hike the bell back, then drive your hips forward and let it float to about chest height.",
+        [
+          "Keep your arms relaxed",
+          "Do short sets with rest",
+          "Make sure the space around you is clear"
+        ]
+      ]
+    ],
+    "faqs": [
+      [
+        "Which weight should I start with?",
+        "Choose one you can deadlift with control. A coach can help you pick."
+      ],
+      [
+        "Should my lower back hurt?",
+        "No. Stop and have your form checked. See a doctor if pain continues."
+      ]
+    ],
+    "ts": 1794249000000,
+    "dateISO": "2026-11-09T18:30:00.000Z"
+  },
+  {
+    "id": "s6",
+    "cat": "Nutrition",
+    "date": "6 Nov 2026",
+    "min": 1,
+    "icon": "bottle",
+    "k": 3,
+    "title": "Hydration Habits for Every Workout",
+    "blurb": "Simple checks before, during and after training.",
+    "short": "Start your workout hydrated, drink according to thirst, and replace more fluid after hot or sweaty sessions.",
+    "intro": [
+      "Fluid needs change with weather, body size and effort. Simple checks are more useful than one fixed number for everyone."
+    ],
+    "secs": [
+      [
+        "Before training",
+        "Drink water through the day. Pale yellow urine is a common sign that you are reasonably hydrated."
+      ],
+      [
+        "During training",
+        "Keep a bottle nearby and sip when thirsty. Long sessions in the heat may also call for electrolytes."
+      ],
+      [
+        "After training",
+        "Drink with your next meal. Avoid forcing large amounts in a short time, as too much water can also be harmful."
+      ]
+    ],
+    "faqs": [
+      [
+        "Is plain water enough?",
+        "For most short workouts, yes."
+      ],
+      [
+        "Who should get personal advice?",
+        "Anyone with kidney or heart conditions, or on a fluid limit, should follow their doctor."
+      ]
+    ],
+    "ts": 1793903400000,
+    "dateISO": "2026-11-05T18:30:00.000Z"
+  },
+  {
+    "id": "s7",
+    "cat": "Cardio",
+    "date": "3 Nov 2026",
+    "min": 1,
+    "icon": "watch",
+    "k": 0,
+    "title": "Interval Training Without Any Equipment",
+    "blurb": "A short session you can do at home.",
+    "short": "Warm up, then alternate 20 seconds of effort with 40 seconds of rest using simple bodyweight moves.",
+    "intro": [
+      "Interval training mixes short bursts of work with recovery. You can do it in a small space, at a pace that matches your level."
+    ],
+    "secs": [
+      [
+        "Warm up first",
+        "March in place, circle your arms and do a few easy squats for five minutes."
+      ],
+      [
+        "The session",
+        "Do three or four rounds of these moves.",
+        [
+          "Fast marching",
+          "Step-ups on a stable step",
+          "Bodyweight squats",
+          "Shadow boxing"
+        ]
+      ],
+      [
+        "Cool down",
+        "Walk slowly for a few minutes until your breathing settles."
+      ]
+    ],
+    "faqs": [
+      [
+        "How many days a week?",
+        "Start with one or two, leaving recovery time between them."
+      ],
+      [
+        "Is it suitable for everyone?",
+        "No. If you have a heart condition, high blood pressure or are very inactive, check with a doctor first."
+      ]
+    ],
+    "ts": 1793644200000,
+    "dateISO": "2026-11-02T18:30:00.000Z"
+  },
+  {
+    "id": "s8",
+    "cat": "Motivation",
+    "date": "30 Oct 2026",
+    "min": 1,
+    "icon": "tee",
+    "k": 2,
+    "title": "Why Training With a Squad Works",
+    "blurb": "Company makes it easier to show up.",
+    "short": "A group gives you a fixed time, friendly accountability and people who notice your progress.",
+    "intro": [
+      "Training alone works well for some people. Others find it much easier to keep going when someone is expecting them."
+    ],
+    "secs": [
+      [
+        "Accountability",
+        "A fixed group time removes the daily decision. When friends are waiting, you are more likely to show up."
+      ],
+      [
+        "Better feedback",
+        "A partner or coach can spot form changes and remind you how far you have come."
+      ],
+      [
+        "Choosing your squad",
+        "Look for a group that makes beginners feel welcome.",
+        [
+          "Sessions can be scaled to your level",
+          "The timing suits your week",
+          "Rest and questions are respected"
+        ]
+      ]
+    ],
+    "faqs": [
+      [
+        "What if I am slower than others?",
+        "A good group lets everyone work at their own level."
+      ],
+      [
+        "How big should a squad be?",
+        "Even one reliable partner is enough to start."
+      ]
+    ],
+    "ts": 1793298600000,
+    "dateISO": "2026-10-29T18:30:00.000Z"
+  }
+]
