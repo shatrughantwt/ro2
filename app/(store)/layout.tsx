@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   description:
     "Performance tees, training layers and gym essentials built for every workout. Cash on delivery across India.",
-  icons: { icon: "/images/logo.png" },
+  icons: { icon: "/images/logo.svg" },
 };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;

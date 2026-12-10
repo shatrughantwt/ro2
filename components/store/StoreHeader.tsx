@@ -96,7 +96,7 @@ export function StoreHeader() {
       <nav aria-label="Main">
         <Link className="logo" href="/store" onClick={() => setMenuOpen(false)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.png" alt="" aria-hidden="true" />
+          <img src="/images/logo.svg" alt="" aria-hidden="true" />
           Shape Squad
         </Link>
         <ul className={`links${menuOpen ? " open" : ""}`} id="store-mobile-menu">
@@ -119,6 +119,9 @@ export function StoreHeader() {
             <Link href="/store#shop" aria-current={activeLink === "Our Products" ? "true" : undefined} onClick={() => { setActiveLink("Our Products"); setMenuOpen(false); }}>
               Our Products
             </Link>
+          </li>
+          <li>
+            <Link href="/store/admin" onClick={() => setMenuOpen(false)}>Store Admin</Link>
           </li>
           <li className="mobile-join">
             <Link className="mobile-join-link" href="/?join=1" onClick={() => setMenuOpen(false)}>

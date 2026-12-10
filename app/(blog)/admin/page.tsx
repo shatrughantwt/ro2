@@ -2,7 +2,6 @@ import Link from "next/link";
 import { deletePost } from "@/lib/actions/posts";
 import { getPostsForAdmin } from "@/lib/data/posts";
 import { getMessageStats } from "@/lib/data/messages";
-import { getOrderStats } from "@/lib/data/orders";
 import { formatDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -15,14 +14,12 @@ export default async function AdminDashboardPage({
   const params = await searchParams;
 
   let posts = null;
-  let orders = null;
   let messages = null;
   let loadError = "";
 
   try {
-    [posts, orders, messages] = await Promise.all([
+    [posts, messages] = await Promise.all([
       getPostsForAdmin(),
-      getOrderStats(),
       getMessageStats(),
     ]);
   } catch (error) {
@@ -56,11 +53,6 @@ export default async function AdminDashboardPage({
         <Link className="stat-card" href="/admin">
           <span>Posts</span>
           <strong>{posts?.length ?? 0}</strong>
-        </Link>
-        <Link className="stat-card" href="/admin/orders">
-          <span>New orders</span>
-          <strong>{orders?.new ?? 0}</strong>
-          <small>{orders?.total ?? 0} total</small>
         </Link>
         <Link className="stat-card" href="/admin/messages">
           <span>New messages</span>

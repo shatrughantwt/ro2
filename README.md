@@ -15,10 +15,12 @@ reference.
 | `/store/[slug]` | Product detail with size/quantity and add-ons |
 | `/store/checkout` | Cash-on-delivery / store-pickup order request |
 | `/login` | Supabase email + password login for admins |
-| `/admin` | Admin dashboard (posts, order and message counts) |
+| `/admin` | Blog admin dashboard (posts and message counts) |
 | `/admin/new`, `/admin/edit/[id]` | Create and edit posts |
-| `/admin/orders` | View and update order statuses |
 | `/admin/messages` | View and update contact enquiries |
+| `/store/admin` | Separate store dashboard (products and order counts) |
+| `/store/admin/products` | Add, edit, hide and delete store products |
+| `/store/admin/orders` | View and update store order statuses |
 
 The contact form and checkout write to Supabase through `POST /api/contact` and `POST /api/orders`.
 Order prices and totals are recalculated on the server from the `products` table; the browser is

@@ -20,7 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="auth-card">
           <h1>Not an admin</h1>
           <p className="meta">
-            You are signed in as {user.email}, but this account cannot manage the blog or store.
+            You are signed in as {user.email}, but this account cannot manage the blog.
           </p>
           <form action={logoutAction}>
             <button className="btn" type="submit">

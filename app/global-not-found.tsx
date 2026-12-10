@@ -26,7 +26,7 @@ export default function GlobalNotFound() {
         <main>
           <div className="brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo.png" alt="" />
+            <img src="/images/logo.svg" alt="" />
             Shape Squad
           </div>
           <p className="code">404 — Page not found</p>

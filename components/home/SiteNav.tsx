@@ -34,7 +34,7 @@ export function SiteNav() {
     <>
       <nav id="main-nav" className={scrolled ? "scrolled" : undefined}>
         <a href="#hero" className="nav-brand" onClick={close}>
-          <img src="/images/logo.png" alt="Shape Squad" className="nav-logo-img" />
+          <img src="/images/logo.svg" alt="Shape Squad" className="nav-logo-img" />
           <div className="nav-brand-text">
             SHAPE <span>SQUAD</span>
           </div>

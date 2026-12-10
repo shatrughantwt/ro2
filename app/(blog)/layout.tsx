@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
   description:
     "Workout guides, food tips and gear for people who want to train regularly and enjoy it.",
-  icons: { icon: "/images/logo.png" },
+  icons: { icon: "/images/logo.svg" },
 };
 
 const themeScript = `try{var t=localStorage.getItem('ss-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;

@@ -131,8 +131,8 @@ export default async function HomePage({
               <span className="line-gradient">YOUR LIFE.</span>
             </h1>
             <p className="hero-sub">
-              Shape Squad Fitness Centre in Anantpur, Rewa — quality equipment, expert coaching, and
-              a community that pushes you to be extraordinary.
+              Shape Squad Fitness Centre in Anantpur, Rewa — strength training, cardio, and coaching
+              in a focused, welcoming space.
             </p>
             <div className="hero-actions">
               <a href="#membership" className="btn-primary">
@@ -147,7 +147,7 @@ export default async function HomePage({
           <div className="hero-3d-scene">
             <div className="cube-wrapper">
               <div className="cube-face front">
-                <Image src="/images/logo.png" alt="Shape Squad Logo" width={280} height={280} />
+                <Image src="/images/logo.svg" alt="Shape Squad Logo" width={280} height={280} />
               </div>
               <div className="cube-face back">
                 <Image
@@ -204,14 +204,13 @@ export default async function HomePage({
                 <span className="accent">A Lifestyle.</span>
               </h2>
               <p className="reveal">
-                Shape Squad Fitness Centre is Anantpur, Rewa&apos;s premier community gym, built for
-                everyone — from beginners taking their first steps to seasoned athletes chasing new
-                personal records.
+                Shape Squad Fitness Centre in Anantpur, Rewa offers room to train at every level,
+                whether you are learning the basics or working toward a new personal record.
               </p>
               <p className="reveal">
-                With dedicated ladies and gents sections, expert coaching, and a culture of support and
-                discipline, we&apos;re not just a place to work out. We&apos;re a family that trains
-                together, grows together.
+                Train in dedicated ladies&apos; and gents&apos; sections, join a group class, or ask a
+                trainer for help with your plan. The aim is simple: make it easier to show up
+                consistently.
               </p>
               <div className="about-tags reveal">
                 {[
@@ -243,8 +242,8 @@ export default async function HomePage({
                   <div className="card-icon">💪</div> Expert Coaching
                 </h3>
                 <p>
-                  Qualified trainers ready to build you a personalized plan — whether you want to lose
-                  weight, build muscle, or improve your fitness.
+                  Ask a trainer for help planning sessions around your goals, from building strength
+                  to improving stamina.
                 </p>
               </div>
               <div className="about-card-3d reveal-3d">
@@ -271,7 +270,7 @@ export default async function HomePage({
               </h2>
             </div>
             <p className="reveal">
-              Every program is designed to get real results. Pick your path and start transforming.
+              Choose strength training, cardio, or a class that fits your schedule and goals.
             </p>
           </div>
           <div className="programs-grid">
@@ -298,7 +297,7 @@ export default async function HomePage({
               <span className="prog-num">01</span>
               <div className="prog-icon-box">📝</div>
               <h3>Fitness Blog</h3>
-              <p>Explore workout tips, nutrition guidance, and ideas to support your fitness journey.</p>
+              <p>Read practical articles on training, recovery, and nutrition.</p>
               <span className="other-service-link">Read the Blog →</span>
             </Link>
             <Link className="prog-card reveal-3d other-service-card" href="/store">
@@ -430,7 +429,7 @@ export default async function HomePage({
           <div className="footer-top">
             <div className="footer-brand">
               <div className="footer-brand-logo">
-                <Image src="/images/logo.png" alt="Shape Squad" width={48} height={48} />
+                <Image src="/images/logo.svg" alt="Shape Squad" width={48} height={48} />
                 <div className="footer-brand-name">
                   SHAPE <span>SQUAD</span>
                 </div>

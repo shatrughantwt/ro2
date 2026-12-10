@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Shape Squad Fitness Centre — Ladies & Gents Gym | Anantpur, Rewa",
   description:
     "Shape Squad Fitness Centre — premium ladies and gents gym in Anantpur, Rewa, Madhya Pradesh. Strength training, cardio, personal coaching and more. Call +91 88711 82361.",
-  icons: { icon: "/images/logo.png" },
+  icons: { icon: "/images/logo.svg" },
 };
 
 export const viewport: Viewport = {

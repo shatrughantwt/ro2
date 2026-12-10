@@ -1,5 +1,6 @@
 import { seedProducts } from "@/lib/seed-data";
 import { getPublicClient } from "@/lib/supabase/public";
+import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
 import { mapProduct } from "./mappers";
 
@@ -22,6 +23,25 @@ export async function getProducts(): Promise<Product[]> {
   }
 
   return (data ?? []).map(mapProduct);
+}
+
+export async function getProductsForAdmin(): Promise<Product[]> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("products")
+    .select(PRODUCT_COLUMNS)
+    .order("sort_order", { ascending: true });
+
+  if (error) throw new Error(error.message);
+  return (data ?? []).map(mapProduct);
+}
+
+export async function getProductForAdmin(id: string): Promise<Product | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("products").select(PRODUCT_COLUMNS).eq("id", id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? mapProduct(data) : null;
 }
 
 export async function getProduct(slug: string): Promise<Product | null> {

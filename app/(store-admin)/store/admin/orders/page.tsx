@@ -25,8 +25,8 @@ export default async function AdminOrdersPage() {
           <h1>Orders</h1>
           <p className="meta">Cash on delivery and store pickup requests from the shop.</p>
         </div>
-        <Link className="btn ghost" href="/admin">
-          Back to posts
+        <Link className="btn ghost" href="/store/admin">
+          Store overview
         </Link>
       </div>
 

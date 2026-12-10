@@ -12,12 +12,12 @@ export async function updateOrderStatus(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
-  if (!id || !ORDER_STATUSES.includes(status)) redirect("/admin/orders");
+  if (!id || !ORDER_STATUSES.includes(status)) redirect("/store/admin/orders");
 
   const supabase = await createClient();
   await supabase.from("orders").update({ status }).eq("id", id);
-  revalidatePath("/admin/orders");
-  redirect("/admin/orders");
+  revalidatePath("/store/admin/orders");
+  redirect("/store/admin/orders");
 }
 
 export async function updateMessageStatus(formData: FormData) {

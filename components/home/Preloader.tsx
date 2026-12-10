@@ -14,7 +14,7 @@ export function Preloader() {
   return (
     <div className={`preloader${hidden ? " hidden" : ""}`} id="preloader" aria-hidden="true">
       <Image
-        src="/images/logo.png"
+        src="/images/logo.svg"
         alt=""
         width={100}
         height={100}

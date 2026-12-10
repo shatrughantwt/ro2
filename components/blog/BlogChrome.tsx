@@ -77,7 +77,7 @@ export function BlogHeader() {
       <div className="wrap nav">
         <Link className="logo" href="/blog#app">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.png" alt="" aria-hidden="true" />
+          <img src="/images/logo.svg" alt="" aria-hidden="true" />
           Shape Squad
         </Link>
         <nav aria-label="Main">
