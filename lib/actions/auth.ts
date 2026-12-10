@@ -42,3 +42,12 @@ export async function logoutAction() {
   revalidatePath("/", "layout");
   redirect("/login");
 }
+
+export async function logoutStoreAction() {
+  if (isSupabaseConfigured) {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+  }
+  revalidatePath("/", "layout");
+  redirect("/store/login");
+}

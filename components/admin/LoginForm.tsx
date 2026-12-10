@@ -5,13 +5,13 @@ import { loginAction, type LoginState } from "@/lib/actions/auth";
 
 const initialState: LoginState = {};
 
-export function LoginForm({ next }: { next: string }) {
+export function LoginForm({ next, audience = "blog" }: { next: string; audience?: "blog" | "store" }) {
   const [state, formAction, pending] = useActionState(loginAction, initialState);
 
   return (
-    <form className="auth-card" action={formAction}>
-      <h1>Admin login</h1>
-      <p className="meta">Sign in to write blog posts and manage store orders.</p>
+    <form className={audience === "store" ? "store-admin-login-card" : "auth-card"} action={formAction}>
+      <h1>{audience === "store" ? "Store admin sign in" : "Blog admin sign in"}</h1>
+      <p className="meta">{audience === "store" ? "Sign in to manage store products and orders." : "Sign in to manage blog posts and enquiries."}</p>
       <input type="hidden" name="next" value={next} />
       <label className="l">
         Email
