@@ -72,6 +72,11 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; g
 .store-admin-login-card .meta { color: var(--muted); }
 .store-admin-login-card label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; }
 .store-admin-login-card input.field { width: 100%; min-width: 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); }
+.store-admin-login-card .password-input-wrap { position: relative; display: block; }
+.store-admin-login-card .password-input-wrap input { padding-right: 48px; }
+.store-admin-login-card .password-visibility-toggle { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 7px; background: transparent; color: var(--muted); }
+.store-admin-login-card .password-visibility-toggle:hover { background: var(--bg); color: var(--fg); }
+.store-admin-login-card .password-visibility-toggle svg { width: 20px; height: 20px; }
 .store-admin-login-card p.err { color: #b42318; }
 .store-admin-login-card button { cursor: pointer; }
 header:not(.solid) :focus-visible, .hero :focus-visible { outline-color: #fff; }
