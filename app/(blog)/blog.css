@@ -105,7 +105,7 @@ footer .blog-footer-content{display:grid;grid-template-columns:1fr auto;align-it
 .adm{display:grid;gap:24px}
 .rows{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .store-admin{--bg:#fff;--surface:#fff;--soft:#f3f3f3;--fg:#111;--muted:#555;--line:#d6d6d6;--accent:#111;--accent-soft:#ededed;--cta:#111;--cta-fg:#fff;background:#fff;color:#111;border:1px solid #d6d6d6;border-radius:14px;padding:clamp(16px,3vw,32px)}
-.store-admin .btn.ghost{color:#111;border-color:#aaa}
+.store-admin .btn.ghost{color:var(--fg);border-color:var(--line)}
 .store-admin .field,.store-admin select{background:#fff;color:#111;border-color:#bbb}
 .store-admin .stat-card,.store-admin .rows{background:#fff;border-color:#d6d6d6}
 .store-admin .rowitem{border-color:#e3e3e3}
