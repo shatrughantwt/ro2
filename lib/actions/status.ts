@@ -15,7 +15,15 @@ export async function updateOrderStatus(formData: FormData) {
   if (!id || !ORDER_STATUSES.includes(status)) redirect("/store/admin/orders");
 
   const supabase = await createClient();
-  await supabase.from("orders").update({ status }).eq("id", id);
+  const { data, error } = await supabase
+    .from("orders")
+    .update({ status })
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+  if (error || !data) {
+    redirect("/store/admin/orders?error=update_failed");
+  }
   revalidatePath("/store/admin/orders");
   redirect("/store/admin/orders");
 }
@@ -27,7 +35,15 @@ export async function updateMessageStatus(formData: FormData) {
   if (!id || !MESSAGE_STATUSES.includes(status)) redirect("/admin/messages");
 
   const supabase = await createClient();
-  await supabase.from("messages").update({ status }).eq("id", id);
+  const { data, error } = await supabase
+    .from("messages")
+    .update({ status })
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+  if (error || !data) {
+    redirect("/admin/messages?error=update_failed");
+  }
   revalidatePath("/admin/messages");
   redirect("/admin/messages");
 }

@@ -63,7 +63,16 @@ Change them in `supabase/config.jsonc` if needed.
 
 ### Database changes
 
-The schema lives in `supabase/migrations/20261205000000_init.sql`. After editing it:
+Schema changes are versioned in `supabase/migrations/` (including the blog rich-text and image
+storage migration). After creating a new migration, apply pending migrations without deleting
+local data:
+
+```bash
+npx supabase migration up --local
+```
+
+`npm run db:reset` deletes and recreates the local database, then reapplies all migrations and the
+seed. Use it only when you intentionally want to discard local database data:
 
 ```bash
 npm run db:reset     # re-applies migrations and supabase/seed.sql
@@ -102,7 +111,7 @@ npm start           # production server
 npm run typecheck   # TypeScript check
 npm run db:start    # start local Supabase
 npm run db:stop     # stop local Supabase
-npm run db:reset    # reset local DB + seed
+npm run db:reset    # DESTRUCTIVE: reset local DB + seed
 npm run db:env      # write .env.local and create/repair the local admin
 ```
 

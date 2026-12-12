@@ -9,7 +9,12 @@ export const dynamic = "force-dynamic";
 
 const STATUSES: Message["status"][] = ["new", "read", "archived"];
 
-export default async function AdminMessagesPage() {
+export default async function AdminMessagesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const params = await searchParams;
   let messages: Message[] = [];
   let loadError = "";
 
@@ -30,6 +35,10 @@ export default async function AdminMessagesPage() {
           Back to posts
         </Link>
       </div>
+
+      {params.error === "update_failed" ? (
+        <p className="err" role="alert">Could not update the message status. Try again.</p>
+      ) : null}
 
       {loadError ? (
         <p className="err" role="alert">

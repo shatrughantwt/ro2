@@ -9,7 +9,12 @@ export const dynamic = "force-dynamic";
 
 const STATUSES: Order["status"][] = ["new", "confirmed", "packed", "delivered", "cancelled"];
 
-export default async function AdminOrdersPage() {
+export default async function AdminOrdersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const params = await searchParams;
   let orders: Order[] = [];
   let loadError = "";
 
@@ -30,6 +35,10 @@ export default async function AdminOrdersPage() {
           Store overview
         </Link>
       </div>
+
+      {params.error === "update_failed" ? (
+        <p className="err" role="alert">Could not update the order status. Try again.</p>
+      ) : null}
 
       {loadError ? (
         <p className="err" role="alert">
