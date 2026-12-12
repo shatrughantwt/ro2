@@ -117,8 +117,8 @@ export function SiteNav() {
         <a href="#contact" onClick={close}>
           Contact
         </a>
-        <a href="tel:+918871182361" style={{ color: "var(--blue-primary)" }} onClick={close}>
-          Call Now
+        <a href="#contact" className="mobile-menu-join" onClick={close}>
+          Join Now
         </a>
       </div>
     </>
