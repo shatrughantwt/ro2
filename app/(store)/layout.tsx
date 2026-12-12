@@ -5,6 +5,7 @@ import { CartProvider } from "@/components/store/CartProvider";
 import { StoreHeader } from "@/components/store/StoreHeader";
 import { StoreFooter } from "@/components/store/StoreFooter";
 import "./store.css";
+import "../card-select.css";
 
 export const metadata: Metadata = {
   title: {

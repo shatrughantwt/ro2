@@ -3,6 +3,7 @@ import { updateMessageStatus } from "@/lib/actions/status";
 import { getMessages } from "@/lib/data/messages";
 import type { Message } from "@/lib/types";
 import { formatDateTime } from "@/lib/utils";
+import { CardSelect } from "@/components/ui/CardSelect";
 
 export const dynamic = "force-dynamic";
 
@@ -73,16 +74,7 @@ export default async function AdminMessagesPage() {
 
               <form action={updateMessageStatus} className="status-form">
                 <input type="hidden" name="id" value={message.id} />
-                <label className="l" style={{ gap: 4 }}>
-                  Status
-                  <select name="status" defaultValue={message.status}>
-                    {STATUSES.map((status) => (
-                      <option value={status} key={status}>
-                        {status}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <CardSelect label="Status" name="status" defaultValue={message.status} options={STATUSES.map((status) => ({ value: status, label: status }))} />
                 <button className="btn sm" type="submit">
                   Update
                 </button>

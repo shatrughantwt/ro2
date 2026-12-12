@@ -18,6 +18,22 @@ export type Faq = {
   answer: string;
 };
 
+export type PostInline = {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+};
+
+export type PostContentBlock = {
+  type: "paragraph" | "heading" | "quote" | "bulletList" | "orderedList" | "image";
+  text?: PostInline[];
+  items?: PostInline[][];
+  level?: 2 | 3;
+  src?: string;
+  alt?: string;
+};
+
 export type Post = {
   id: string;
   slug: string;
@@ -27,6 +43,8 @@ export type Post = {
   short: string;
   intro: string[];
   sections: PostSection[];
+  contentJson?: PostContentBlock[];
+  coverImageUrl?: string;
   faqs: Faq[];
   icon: BlogIcon;
   tone: number;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { poppins } from "@/lib/fonts";
 import { BlogFooter, BlogHeader } from "@/components/blog/BlogChrome";
 import "./blog.css";
+import "../card-select.css";
 
 export const metadata: Metadata = {
   title: {

@@ -1,149 +1,93 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useMemo } from "react";
 import { savePost, type PostFormState } from "@/lib/actions/posts";
-import type { Post } from "@/lib/types";
+import type { Post, PostContentBlock } from "@/lib/types";
+import { MediumEditor } from "@/components/admin/MediumEditor";
+import { CardSelect } from "@/components/ui/CardSelect";
+import { BlogArt } from "@/components/blog/BlogArt";
 
 const initialState: PostFormState = {};
-
 const ICONS = ["dumbbell", "kettle", "mat", "watch", "bowl", "tee", "bottle"];
 const TONES = ["0", "1", "2", "3", "4", "5"];
 
-function sectionsToText(post?: Post): string {
-  if (!post) return "";
-  return post.sections
-    .map((section) => {
-      const lines = [`## ${section.heading}`, section.text];
-      for (const bullet of section.bullets ?? []) lines.push(`- ${bullet}`);
-      return lines.filter(Boolean).join("\n");
-    })
-    .join("\n\n");
-}
-
-function faqsToText(post?: Post): string {
-  if (!post) return "";
-  return post.faqs.map((faq) => `${faq.question}\n${faq.answer}`).join("\n\n");
+function legacyContent(post?: Post): PostContentBlock[] {
+  if (!post) return [];
+  const blocks: PostContentBlock[] = post.intro.map((text) => ({ type: "paragraph", text: [{ text }] }));
+  for (const section of post.sections) {
+    blocks.push({ type: "heading", level: 2, text: [{ text: section.heading }] });
+    if (section.text) blocks.push({ type: "paragraph", text: [{ text: section.text }] });
+    if (section.bullets?.length) blocks.push({ type: "bulletList", items: section.bullets.map((text) => [{ text }]) });
+  }
+  return blocks;
 }
 
 export function PostForm({ post }: { post?: Post }) {
   const [state, formAction, pending] = useActionState(savePost, initialState);
+  const content = useMemo(() => post?.contentJson?.length ? post.contentJson : legacyContent(post), [post]);
 
   return (
-    <form className="formgrid" action={formAction}>
+    <form className="story-editor" action={formAction}>
       {post ? <input type="hidden" name="id" value={post.id} /> : null}
-
-      <label className="l full">
-        Title
-        <input className="field" name="title" defaultValue={post?.title ?? ""} required />
-      </label>
-
-      <label className="l">
-        Category
-        <input
-          className="field"
-          name="category"
-          defaultValue={post?.category ?? ""}
-          placeholder="Training, Nutrition, Gear..."
-          required
-        />
-      </label>
-
-      <label className="l">
-        Cover illustration
-        <select className="field" name="icon" defaultValue={post?.icon ?? "dumbbell"}>
-          {ICONS.map((icon) => (
-            <option value={icon} key={icon}>
-              {icon}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label className="l">
-        Colour palette
-        <select className="field" name="tone" defaultValue={String(post?.tone ?? 0)}>
-          {TONES.map((tone) => (
-            <option value={tone} key={tone}>
-              Palette {Number(tone) + 1}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label className="l">
-        Status
-        <span style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 400 }}>
-          <input type="checkbox" name="published" defaultChecked={post?.published ?? true} />
-          Published
-        </span>
-      </label>
-
-      <label className="l full">
-        Card blurb <small>Shown on the blog card and search results.</small>
-        <input className="field" name="blurb" defaultValue={post?.blurb ?? ""} />
-      </label>
-
-      <label className="l full">
-        Short answer <small>The highlighted paragraph under the cover image.</small>
-        <textarea className="field" name="short" rows={2} defaultValue={post?.short ?? ""} />
-      </label>
-
-      <label className="l full">
-        Introduction <small>One paragraph per block, separated by a blank line.</small>
-        <textarea
-          className="field"
-          name="intro"
-          rows={4}
-          defaultValue={post?.intro.join("\n\n") ?? ""}
-        />
-      </label>
-
-      <label className="l full">
-        Article body{" "}
-        <small>
-          Start each section with <code>## Heading</code>. Put bullets on their own lines starting
-          with <code>- </code>.
-        </small>
-        <textarea
-          className="field"
-          name="body"
-          rows={14}
-          defaultValue={sectionsToText(post)}
-          placeholder={"## Warm up first\nFive minutes of easy movement before you lift.\n\n## Main work\n- Squat 3 sets\n- Row 3 sets"}
-        />
-      </label>
-
-      <label className="l full">
-        FAQs <small>Question on one line, answer below, blank line between FAQs.</small>
-        <textarea
-          className="field"
-          name="faqs"
-          rows={6}
-          defaultValue={faqsToText(post)}
-          placeholder={"Do I need a gym membership?\nNo, these workouts work at home too."}
-        />
-      </label>
-
-      {state.error ? (
-        <p className="err full" role="alert">
-          {state.error}
-        </p>
-      ) : null}
-
-      <div className="full" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <button className="btn" type="submit" disabled={pending}>
-          {pending ? "Saving..." : post ? "Save changes" : "Publish post"}
-        </button>
-        <Link className="btn ghost" href="/admin">
-          Cancel
-        </Link>
-        {post ? (
-          <Link className="btn ghost" href={`/blog/${post.slug}`} target="_blank">
-            View post ↗
-          </Link>
-        ) : null}
+      <div className="story-editor-main">
+        <label className="l story-title-label">
+          <span className="sr-only">Story title</span>
+          <textarea className="story-title-input" name="title" rows={1} defaultValue={post?.title ?? ""} placeholder="Story title" required />
+        </label>
+        <MediumEditor initialContent={content} initialCoverUrl={post?.coverImageUrl ?? ""} />
+        <details className="story-extras" open={Boolean(post?.short || post?.faqs.length)}>
+          <summary>Optional article details</summary>
+          <div className="story-extras-grid">
+            <label className="l">
+              Short answer <small>Highlighted paragraph beneath the cover image.</small>
+              <textarea className="field" name="short" rows={3} defaultValue={post?.short ?? ""} />
+            </label>
+            <label className="l">
+              FAQs <small>Question on one line, answer below, blank line between FAQs.</small>
+              <textarea className="field" name="faqs" rows={5} defaultValue={post?.faqs.map((faq) => `${faq.question}\n${faq.answer}`).join("\n\n") ?? ""} placeholder={"Do I need a gym membership?\nNo, these workouts work at home too."} />
+            </label>
+          </div>
+        </details>
       </div>
+
+      <aside className="story-editor-side">
+        <div className="story-side-card">
+          <h2>Story settings</h2>
+          <label className="l">Category<input className="field" name="category" defaultValue={post?.category ?? ""} placeholder="Training, Nutrition, Gear..." required /></label>
+          <label className="l">Card summary <small>Shown in the blog list and search results.</small><textarea className="field" name="blurb" rows={4} defaultValue={post?.blurb ?? ""} /></label>
+          <CardSelect
+            name="icon"
+            label="Cover illustration"
+            value={post?.icon ?? "dumbbell"}
+            options={ICONS.map((icon) => ({
+              value: icon,
+              label: icon[0].toUpperCase() + icon.slice(1),
+              preview: <BlogArt icon={icon} tone={0} className="admin-select-art" />,
+            }))}
+          />
+          <CardSelect
+            name="tone"
+            label="Colour palette"
+            value={String(post?.tone ?? 0)}
+            options={TONES.map((tone) => ({
+              value: tone,
+              label: `Palette ${Number(tone) + 1}`,
+              description: "Black and white",
+              preview: <span className={`admin-palette-preview palette-${tone}`} aria-hidden="true"><i /><i /><i /></span>,
+            }))}
+          />
+          <p className="story-current-status">Current status <strong>{post?.published ? "Published" : post ? "Draft" : "Not published"}</strong></p>
+        </div>
+        <div className="story-publish-card">
+          <p>{post?.published ? "Your changes will update the live story." : "Save your work as a draft or publish it when ready."}</p>
+          {state.error ? <p className="err" role="alert">{state.error}</p> : null}
+          <button className="btn" type="submit" name="published" value="on" disabled={pending}>{pending ? "Saving…" : "Publish"}</button>
+          <button className="btn ghost" type="submit" name="published" value="off" disabled={pending}>Save draft</button>
+          <Link className="btn ghost" href="/admin">Cancel</Link>
+          {post?.published ? <Link className="story-preview-link" href={`/blog/${post.slug}`} target="_blank">Preview live story ↗</Link> : null}
+        </div>
+      </aside>
     </form>
   );
 }

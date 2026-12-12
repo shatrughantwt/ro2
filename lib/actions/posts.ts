@@ -4,43 +4,13 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import type { Faq, PostSection } from "@/lib/types";
+import type { Faq, PostContentBlock, PostInline, PostSection } from "@/lib/types";
 import { readingMinutes, slugify } from "@/lib/utils";
+import { SUPABASE_URL } from "@/lib/supabase/config";
 
 export type PostFormState = { error?: string };
 
 const ICONS = ["dumbbell", "kettle", "mat", "watch", "bowl", "tee", "bottle"];
-
-function parseSections(value: string): { sections: PostSection[]; bad: boolean } {
-  const sections: Array<{ heading: string; text: string; bullets: string[] }> = [];
-  let current: { heading: string; text: string; bullets: string[] } | null = null;
-  let bad = false;
-
-  for (const raw of value.split("\n")) {
-    const line = raw.trim();
-    if (!line) continue;
-    if (line.startsWith("## ")) {
-      current = { heading: line.slice(3).trim(), text: "", bullets: [] };
-      sections.push(current);
-      continue;
-    }
-    if (!current) {
-      bad = true;
-      continue;
-    }
-    if (line.startsWith("- ")) current.bullets.push(line.slice(2).trim());
-    else current.text += (current.text ? " " : "") + line;
-  }
-
-  return {
-    bad,
-    sections: sections.map((section) =>
-      section.bullets.length
-        ? { heading: section.heading, text: section.text, bullets: section.bullets }
-        : { heading: section.heading, text: section.text },
-    ),
-  };
-}
 
 function parseFaqs(value: string): Faq[] {
   return value
@@ -48,6 +18,73 @@ function parseFaqs(value: string): Faq[] {
     .map((block) => block.split("\n").map((line) => line.trim()).filter(Boolean))
     .filter((lines) => lines.length >= 2)
     .map((lines) => ({ question: lines[0], answer: lines.slice(1).join(" ") }));
+}
+
+function allowedBlogImageUrl(value: string): boolean {
+  const root = `${SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public/blog-images/stories/`;
+  return Boolean(SUPABASE_URL) && new RegExp(`^${root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[a-f0-9-]+\\.(jpg|png|webp|gif)$`).test(value);
+}
+
+function parseRichContent(value: string): PostContentBlock[] | null {
+  if (value.length > 1_000_000) return null;
+  let raw: unknown;
+  try {
+    raw = JSON.parse(value || "[]");
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(raw) || raw.length > 300) return null;
+
+  const inline = (items: unknown): PostInline[] | null => {
+    if (!Array.isArray(items) || items.length > 3000) return null;
+    const result: PostInline[] = [];
+    for (const item of items) {
+      if (!item || typeof item !== "object") return null;
+      const part = item as Record<string, unknown>;
+      if (typeof part.text !== "string" || part.text.length > 100_000) return null;
+      result.push({
+        text: part.text,
+        ...(part.bold === true ? { bold: true } : {}),
+        ...(part.italic === true ? { italic: true } : {}),
+        ...(part.underline === true ? { underline: true } : {}),
+      });
+    }
+    return result;
+  };
+
+  const blocks: PostContentBlock[] = [];
+  for (const block of raw) {
+    if (!block || typeof block !== "object") return null;
+    const record = block as Record<string, unknown>;
+    if (["paragraph", "heading", "quote"].includes(String(record.type))) {
+      const text = inline(record.text);
+      if (!text) return null;
+      blocks.push({
+        type: record.type as "paragraph" | "heading" | "quote",
+        text,
+        ...(record.type === "heading" ? { level: record.level === 3 ? 3 : 2 } : {}),
+      });
+    } else if (record.type === "bulletList" || record.type === "orderedList") {
+      if (!Array.isArray(record.items) || record.items.length > 300) return null;
+      const items = record.items.map((item: unknown) => inline(item));
+      if (items.some((item: PostInline[] | null) => !item)) return null;
+      blocks.push({ type: record.type, items: items as PostInline[][] });
+    } else if (record.type === "image") {
+      if (typeof record.src !== "string" || !allowedBlogImageUrl(record.src)) return null;
+      blocks.push({ type: "image", src: record.src, alt: typeof record.alt === "string" ? record.alt.slice(0, 500) : "" });
+    } else {
+      return null;
+    }
+  }
+  return blocks;
+}
+
+function contentText(blocks: PostContentBlock[]): string {
+  return blocks.map((block) => {
+    if (block.type === "image") return "";
+    if (block.items) return block.items.map((item) => item.map((part) => part.text).join("")).join(" ");
+    return block.text?.map((part) => part.text).join("") ?? "";
+  }).join(" ");
 }
 
 async function uniqueSlug(base: string): Promise<string> {
@@ -77,36 +114,30 @@ export async function savePost(_prev: PostFormState, formData: FormData): Promis
   const icon = String(formData.get("icon") ?? "dumbbell");
   const tone = Number(formData.get("tone") ?? 0);
   const published = formData.get("published") === "on";
+  const coverImageUrl = String(formData.get("cover_image_url") ?? "").trim();
 
   if (!title || !category) return { error: "Add a title and a category." };
+  if (coverImageUrl && !allowedBlogImageUrl(coverImageUrl)) return { error: "The cover image URL is not a valid uploaded blog image." };
 
-  const parsed = parseSections(String(formData.get("body") ?? ""));
-  if (parsed.bad) {
-    return { error: "Text before the first section needs a ## heading line above it." };
-  }
-
-  const intro = String(formData.get("intro") ?? "")
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").trim())
-    .filter(Boolean);
+  const content = parseRichContent(String(formData.get("content_json") ?? "[]"));
+  if (!content) return { error: "The story contains invalid content. Please review it and try again." };
   const faqs = parseFaqs(String(formData.get("faqs") ?? ""));
-
-  if (!parsed.sections.length && !intro.length) {
-    return { error: "Write an introduction or at least one section." };
-  }
+  if (!contentText(content).trim() && !content.some((block) => block.type === "image")) return { error: "Write some text or add an image to your story." };
 
   const payload = {
     title,
     category,
     blurb: blurb || short.slice(0, 110),
     short,
-    intro,
-    sections: parsed.sections,
+    intro: [],
+    sections: [] as PostSection[],
+    content_json: content,
+    cover_image_url: coverImageUrl,
     faqs,
     icon: ICONS.includes(icon) ? icon : "dumbbell",
     tone: Math.min(5, Math.max(0, Math.trunc(tone) || 0)),
     published,
-    read_minutes: readingMinutes([short, intro, parsed.sections, faqs]),
+    read_minutes: readingMinutes([short, contentText(content), faqs]),
   };
 
   const supabase = await createClient();

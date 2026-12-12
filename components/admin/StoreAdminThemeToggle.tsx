@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-export function StoreAdminThemeToggle() {
+export function StoreAdminThemeToggle({ className = "store-admin-theme-toggle icon-btn" }: { className?: string }) {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
     const current = root.dataset.theme;
     const saved = current || localStorage.getItem("theme");
-    const useDark = saved === "dark";
+    const useDark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
     if (saved) root.dataset.theme = saved;
     setDark(useDark);
   }, []);
@@ -22,7 +22,7 @@ export function StoreAdminThemeToggle() {
   }
 
   return (
-    <button className="store-admin-theme-toggle icon-btn" type="button" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Switch to light mode" : "Switch to dark mode"}>
+    <button className={className} type="button" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Switch to light mode" : "Switch to dark mode"}>
       {dark ? (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.5" />

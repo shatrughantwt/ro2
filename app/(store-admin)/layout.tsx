@@ -6,6 +6,7 @@ import { getAdminUser, getSessionUser } from "@/lib/auth";
 import { logoutStoreAction } from "@/lib/actions/auth";
 import { StoreAdminThemeToggle } from "@/components/admin/StoreAdminThemeToggle";
 import "../(blog)/blog.css";
+import "../card-select.css";
 
 export const metadata: Metadata = { title: "Store Admin | Shape Squad", robots: { index: false, follow: false } };
 

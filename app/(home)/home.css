@@ -1707,9 +1707,24 @@ h2 .accent {
   resize: none;
 }
 
+.form-group .app-card-select-trigger {
+  min-height: 56px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(5, 5, 5, 0.6);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 20px rgba(22, 119, 255, 0.1);
+}
+
+.form-group .app-card-select-trigger:focus-visible {
   border-color: var(--blue-primary);
   box-shadow: 0 0 20px rgba(22, 119, 255, 0.1);
 }

@@ -2,6 +2,7 @@
 
 import { type FormEvent, useState } from "react";
 import { SITE } from "@/lib/site";
+import { CardSelect } from "@/components/ui/CardSelect";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -61,16 +62,7 @@ export function ContactForm() {
         <input type="email" id="input-email" name="email" placeholder="Email Address" autoComplete="email" />
       </div>
       <div className="form-group">
-        <select id="input-interest" name="interest" defaultValue="">
-          <option value="" disabled>
-            I&apos;m interested in...
-          </option>
-          {SITE.interestOptions.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
+        <CardSelect name="interest" ariaLabel="I'm interested in" placeholder="I'm interested in..." options={SITE.interestOptions.map((option) => ({ value: option, label: option }))} />
       </div>
       <div className="form-group">
         <textarea

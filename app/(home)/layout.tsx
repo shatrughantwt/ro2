@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { inter, outfit } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
 import "./home.css";
+import "../card-select.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

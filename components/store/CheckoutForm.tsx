@@ -6,6 +6,7 @@ import { useCart } from "@/components/store/CartProvider";
 import { GarmentTile } from "@/components/store/Garment";
 import { INDIA_STATES } from "@/lib/store/india-states";
 import { formatINR } from "@/lib/utils";
+import { CardSelect } from "@/components/ui/CardSelect";
 
 type Result = {
   reference: string;
@@ -41,6 +42,12 @@ export function CheckoutForm() {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    const form = new FormData(event.currentTarget);
+
+    if (!String(form.get("state") ?? "")) {
+      setError("Please choose your state.");
+      return;
+    }
 
     const missingSize = lines.find(
       (line) => line.kind === "product" && line.sizes?.length && !line.size,
@@ -50,7 +57,6 @@ export function CheckoutForm() {
       return;
     }
 
-    const form = new FormData(event.currentTarget);
     const payload = {
       customerName: String(form.get("customerName") ?? ""),
       phone: String(form.get("phone") ?? ""),
@@ -197,14 +203,7 @@ export function CheckoutForm() {
                   aria-label="PIN code"
                 />
                 <input required name="city" placeholder="City" aria-label="City" />
-                <select required name="state" aria-label="State" defaultValue="">
-                  <option value="">Select state</option>
-                  {INDIA_STATES.map((state) => (
-                    <option value={state} key={state}>
-                      {state}
-                    </option>
-                  ))}
-                </select>
+                <CardSelect className="wide" name="state" ariaLabel="State" placeholder="Select state" required options={INDIA_STATES.map((state) => ({ value: state, label: state }))} />
                 <input
                   className="wide"
                   required={payment === "cod"}
@@ -298,19 +297,7 @@ export function CheckoutForm() {
                     <p className="checkout-item-name">{line.name}</p>
                     <p className="checkout-item-meta">× {line.quantity}</p>
                     {line.kind === "product" && line.sizes?.length ? (
-                      <select
-                        value={line.size ?? ""}
-                        onChange={(event) => setSize(line.key, event.target.value)}
-                        aria-label={`Size for ${line.name}`}
-                        style={{ marginTop: 5, padding: "4px 8px", borderRadius: 7, border: "1px solid var(--line)", background: "var(--surface)", color: "var(--fg)", fontSize: 12 }}
-                      >
-                        <option value="">Choose size</option>
-                        {line.sizes.map((size) => (
-                          <option value={size} key={size}>
-                            {size}
-                          </option>
-                        ))}
-                      </select>
+                      <CardSelect className="checkout-item-size" value={line.size ?? ""} placeholder="Choose size" onValueChange={(value) => setSize(line.key, value)} ariaLabel={`Size for ${line.name}`} options={line.sizes.map((size) => ({ value: size, label: size }))} />
                     ) : null}
                     <div style={{ display: "flex", gap: 6, marginTop: 5 }}>
                       <button

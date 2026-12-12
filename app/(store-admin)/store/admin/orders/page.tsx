@@ -3,6 +3,7 @@ import { updateOrderStatus } from "@/lib/actions/status";
 import { getOrders } from "@/lib/data/orders";
 import type { Order } from "@/lib/types";
 import { formatDateTime, formatINR } from "@/lib/utils";
+import { CardSelect } from "@/components/ui/CardSelect";
 
 export const dynamic = "force-dynamic";
 
@@ -96,16 +97,7 @@ export default async function AdminOrdersPage() {
 
               <form action={updateOrderStatus} className="status-form">
                 <input type="hidden" name="id" value={order.id} />
-                <label className="l" style={{ gap: 4 }}>
-                  Status
-                  <select name="status" defaultValue={order.status}>
-                    {STATUSES.map((status) => (
-                      <option value={status} key={status}>
-                        {status}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <CardSelect label="Status" name="status" defaultValue={order.status} options={STATUSES.map((status) => ({ value: status, label: status }))} />
                 <button className="btn sm" type="submit">
                   Update
                 </button>

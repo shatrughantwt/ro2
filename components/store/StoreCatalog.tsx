@@ -7,6 +7,7 @@ import type { Product } from "@/lib/types";
 import { formatINR } from "@/lib/utils";
 import { useCart } from "./CartProvider";
 import { GarmentTile } from "./Garment";
+import { CardSelect } from "@/components/ui/CardSelect";
 
 const PRICE_BANDS = [
   { value: "under", label: "Under ₹199" },
@@ -125,19 +126,7 @@ export function StoreCatalog({
             <span>
               Showing 1–{shown.length} of {shown.length} products
             </span>
-            <label>
-              ↕{" "}
-              <select
-                id="sort-products"
-                aria-label="Sort products"
-                value={sort}
-                onChange={(event) => setSort(event.target.value)}
-              >
-                <option value="featured">Sort</option>
-                <option value="low">Price: low to high</option>
-                <option value="high">Price: high to low</option>
-              </select>
-            </label>
+            <div className="listing-sort"><span aria-hidden="true">↕</span><CardSelect ariaLabel="Sort products" value={sort} onValueChange={setSort} options={[{ value: "featured", label: "Sort", description: "Recommended order" }, { value: "low", label: "Price: low to high" }, { value: "high", label: "Price: high to low" }]} /></div>
           </div>
           <div className="product-grid" id="product-grid">
             {shown.length ? (

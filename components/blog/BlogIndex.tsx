@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BlogArt } from "@/components/blog/BlogArt";
+import { CardSelect } from "@/components/ui/CardSelect";
 import type { Post } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
@@ -52,7 +53,7 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
           </div>
         </div>
         {latest ? (
-          <BlogArt icon={latest.icon} tone={latest.tone} label="Dumbbell illustration" />
+          latest.coverImageUrl ? <img className="art" src={latest.coverImageUrl} alt={latest.title} /> : <BlogArt icon={latest.icon} tone={latest.tone} label="Dumbbell illustration" />
         ) : null}
       </section>
 
@@ -89,30 +90,26 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
           </button>
         </form>
 
-        <label className="filter">
-          Filter by
-          <select
-            id="cat"
-            value={category}
-            onChange={(event) => {
-              setCategory(event.target.value);
-              setPage(1);
-            }}
-          >
-            <option value="">All categories</option>
-            {categories.map((item) => (
-              <option value={item} key={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
+        <CardSelect
+          className="blog-category-select"
+          label="Filter by category"
+          ariaLabel="Choose blog category"
+          value={category}
+          onValueChange={(value) => { setCategory(value); setPage(1); }}
+          options={[
+            { value: "", label: "All categories", description: "Browse every article", trailing: posts.length },
+            ...categories.map((item) => {
+              const count = posts.filter((post) => post.category === item).length;
+              return { value: item, label: item, description: `${count} ${count === 1 ? "article" : "articles"}`, trailing: count };
+            }),
+          ]}
+        />
 
         <div className="grid" id="list" aria-live="polite">
           {visible.length ? (
             visible.map((post) => (
               <Link className="card" href={`/blog/${post.slug}`} key={post.id}>
-                <BlogArt icon={post.icon} tone={post.tone} />
+                {post.coverImageUrl ? <img className="art" src={post.coverImageUrl} alt={post.title} /> : <BlogArt icon={post.icon} tone={post.tone} />}
                 <span className="body">
                   <span className="pill">{post.category}</span>
                   <span className="meta">

@@ -6,7 +6,7 @@ export function AdminNav({ email }: { email?: string | null }) {
     <div className="wrap">
       <nav className="adminbar" aria-label="Admin">
         <Link href="/admin">Posts</Link>
-        <Link href="/admin/new">New post</Link>
+        <Link href="/admin/new">Write a story</Link>
         <Link href="/admin/messages">Messages</Link>
         <Link href="/blog">View blog</Link>
         <span className="meta adminbar-email">{email}</span>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { saveProduct, type ProductFormState } from "@/lib/actions/products";
 import type { Product } from "@/lib/types";
+import { CardSelect } from "@/components/ui/CardSelect";
 
 export function ProductForm({ product }: { product?: Product }) {
   const [state, formAction, pending] = useActionState(saveProduct, {} satisfies ProductFormState);
@@ -13,7 +14,7 @@ export function ProductForm({ product }: { product?: Product }) {
       <label className="l full">Product name<input className="field" name="name" defaultValue={product?.name ?? ""} required /></label>
       <label className="l">Category<input className="field" name="category" defaultValue={product?.category ?? ""} placeholder="Tops, Bottoms..." required /></label>
       <label className="l">Garment type<input className="field" name="garment" defaultValue={product?.garment ?? "tee"} placeholder="tee, hoodie..." required /></label>
-      <label className="l">Audience<select className="field" name="audience" defaultValue={product?.audience ?? "Unisex"}><option>Men</option><option>Women</option><option>Unisex</option></select></label>
+      <CardSelect label="Audience" name="audience" defaultValue={product?.audience ?? "Unisex"} options={[{ value: "Men", label: "Men" }, { value: "Women", label: "Women" }, { value: "Unisex", label: "Unisex" }]} />
       <label className="l">Color<input className="field" name="color" defaultValue={product?.color ?? "#22202a"} required /></label>
       <label className="l">Price (₹)<input className="field" type="number" min="1" step="1" name="price" defaultValue={product?.price ?? ""} required /></label>
       <label className="l">Compare-at price (₹)<input className="field" type="number" min="1" step="1" name="compare_at" defaultValue={product?.compareAt || ""} /></label>

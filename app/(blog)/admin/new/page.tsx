@@ -6,8 +6,8 @@ export default function NewPostPage() {
     <div className="adm">
       <div className="head" style={{ marginBottom: 0 }}>
         <div>
-          <h1>New post</h1>
-          <p className="meta">Published posts appear on /blog straight away.</p>
+          <h1>Write a story</h1>
+          <p className="meta">Take your time. Save a draft or publish when it is ready.</p>
         </div>
         <Link className="btn ghost" href="/admin">
           Back to posts

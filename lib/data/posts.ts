@@ -4,7 +4,7 @@ import type { Post } from "@/lib/types";
 import { mapPost } from "./mappers";
 
 const POST_COLUMNS =
-  "id, slug, title, category, blurb, short, intro, sections, faqs, icon, tone, published, published_at, read_minutes";
+  "id, slug, title, category, blurb, short, intro, sections, content_json, cover_image_url, faqs, icon, tone, published, published_at, read_minutes";
 
 export async function getPosts(): Promise<Post[]> {
   const supabase = getPublicClient();

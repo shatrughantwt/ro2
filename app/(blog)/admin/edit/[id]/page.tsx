@@ -14,8 +14,8 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
     <div className="adm">
       <div className="head" style={{ marginBottom: 0 }}>
         <div>
-          <h1>Edit post</h1>
-          <p className="meta">Changes go live on the blog immediately.</p>
+          <h1>Edit story</h1>
+          <p className="meta">Update your story, then save a draft or publish your changes.</p>
         </div>
         <Link className="btn ghost" href="/admin">
           Back to posts

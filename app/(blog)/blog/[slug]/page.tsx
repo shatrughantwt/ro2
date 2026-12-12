@@ -3,12 +3,42 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogArt } from "@/components/blog/BlogArt";
 import { getPost, getPosts } from "@/lib/data/posts";
+import type { PostContentBlock, PostInline } from "@/lib/types";
 import { SITE } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
 
 export const revalidate = 60;
 
 type Params = { slug: string };
+
+function InlineText({ items }: { items: PostInline[] }) {
+  return <>{items.map((item, index) => {
+    let content: React.ReactNode = item.text;
+    if (item.bold) content = <strong>{content}</strong>;
+    if (item.italic) content = <em>{content}</em>;
+    if (item.underline) content = <u>{content}</u>;
+    return <span key={`${index}-${item.text.slice(0, 12)}`}>{content}</span>;
+  })}</>;
+}
+
+function RichStory({ blocks }: { blocks: PostContentBlock[] }) {
+  let headingIndex = 0;
+  return <>{blocks.map((block, index) => {
+    if (block.type === "image" && block.src) return <figure className="story-image" key={`image-${index}`}><img src={block.src} alt={block.alt ?? ""} loading="lazy" /></figure>;
+    if (block.type === "heading") {
+      const id = `s${headingIndex++}`;
+      return block.level === 3
+        ? <h3 id={id} key={`heading-${index}`}><InlineText items={block.text ?? []} /></h3>
+        : <h2 id={id} tabIndex={-1} key={`heading-${index}`}><InlineText items={block.text ?? []} /></h2>;
+    }
+    if (block.type === "quote") return <blockquote key={`quote-${index}`}><InlineText items={block.text ?? []} /></blockquote>;
+    if (block.type === "bulletList" || block.type === "orderedList") {
+      const List = block.type === "bulletList" ? "ul" : "ol";
+      return <List key={`list-${index}`}>{(block.items ?? []).map((item, itemIndex) => <li key={itemIndex}><InlineText items={item} /></li>)}</List>;
+    }
+    return <p key={`paragraph-${index}`}><InlineText items={block.text ?? []} /></p>;
+  })}</>;
+}
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
@@ -23,6 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description: post.blurb || post.short,
       type: "article",
       publishedTime: post.publishedAt,
+      ...(post.coverImageUrl ? { images: [post.coverImageUrl] } : {}),
     },
   };
 }
@@ -32,7 +63,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
   const [post, posts] = await Promise.all([getPost(slug), getPosts()]);
   if (!post) notFound();
 
-  const sectionTitles = post.sections.map((section) => section.heading);
+  const richContent = post.contentJson ?? [];
+  const sectionTitles = richContent.length
+    ? richContent.filter((block) => block.type === "heading").map((block) => block.text?.map((part) => part.text).join("") ?? "")
+    : post.sections.map((section) => section.heading);
   const faqIndex = post.sections.length;
   const joinIndex = faqIndex + (post.faqs.length ? 1 : 0);
   const toc = [...sectionTitles, ...(post.faqs.length ? ["Frequently asked questions"] : []), "Join the Squad"];
@@ -50,6 +84,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
     publisher: { "@type": "Organization", name: "Shape Squad" },
     mainEntityOfPage: url,
     articleSection: post.category,
+    ...(post.coverImageUrl ? { image: post.coverImageUrl } : {}),
   };
 
   const faqSchema = post.faqs.length
@@ -90,7 +125,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
             <span>{post.readMinutes || 1} min read</span>
           </div>
         </div>
-        <BlogArt icon={post.icon} tone={post.tone} label={post.title} />
+        {post.coverImageUrl ? <img className="art article-cover" src={post.coverImageUrl} alt={post.title} /> : <BlogArt icon={post.icon} tone={post.tone} label={post.title} />}
         <div className="cols">
           <div className="prose">
             {post.short ? (
@@ -98,24 +133,16 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
                 <strong>The short answer:</strong> {post.short}
               </p>
             ) : null}
-            {post.intro.map((paragraph, index) => (
-              <p key={`intro-${index}`}>{paragraph}</p>
-            ))}
-            {post.sections.map((section, index) => (
-              <div key={section.heading}>
-                <h2 id={`s${index}`} tabIndex={-1}>
-                  {section.heading}
-                </h2>
-                {section.text ? <p>{section.text}</p> : null}
-                {section.bullets?.length ? (
-                  <ul>
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            ))}
+            {richContent.length ? <RichStory blocks={richContent} /> : <>
+              {post.intro.map((paragraph, index) => <p key={`intro-${index}`}>{paragraph}</p>)}
+              {post.sections.map((section, index) => (
+                <div key={section.heading}>
+                  <h2 id={`s${index}`} tabIndex={-1}>{section.heading}</h2>
+                  {section.text ? <p>{section.text}</p> : null}
+                  {section.bullets?.length ? <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul> : null}
+                </div>
+              ))}
+            </>}
             {post.faqs.length ? (
               <div>
                 <h2 id={`s${faqIndex}`} tabIndex={-1}>
@@ -159,7 +186,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
           <div className="grid">
             {related.map((item) => (
               <Link className="card" href={`/blog/${item.slug}`} key={item.id}>
-                <BlogArt icon={item.icon} tone={item.tone} />
+              {item.coverImageUrl ? <img className="art" src={item.coverImageUrl} alt={item.title} /> : <BlogArt icon={item.icon} tone={item.tone} />}
                 <span className="body">
                   <span className="pill">{item.category}</span>
                   <span className="meta">

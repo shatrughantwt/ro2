@@ -7,6 +7,7 @@ import type { Product } from "@/lib/types";
 import { formatINR } from "@/lib/utils";
 import { useCart } from "./CartProvider";
 import { Garment } from "./Garment";
+import { CardSelect } from "@/components/ui/CardSelect";
 
 export function ProductDetail({ product, related }: { product: Product; related: Product[] }) {
   const { addProduct, addExtra } = useCart();
@@ -74,26 +75,7 @@ export function ProductDetail({ product, related }: { product: Product; related:
 
           {product.sizes.length ? (
             <>
-              <label className="detail-size-label" htmlFor="detail-size">
-                Select size
-              </label>
-              <select
-                className="detail-size"
-                id="detail-size"
-                value={size}
-                onChange={(event) => {
-                  setSize(event.target.value);
-                  setError("");
-                }}
-                required
-              >
-                <option value="">Choose size</option>
-                {product.sizes.map((option) => (
-                  <option value={option} key={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
+              <CardSelect className="detail-size" label="Select size" ariaLabel="Product size" value={size} placeholder="Choose size" required onValueChange={(value) => { setSize(value); setError(""); }} options={product.sizes.map((option) => ({ value: option, label: option }))} />
             </>
           ) : null}
 

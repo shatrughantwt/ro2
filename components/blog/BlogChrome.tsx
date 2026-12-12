@@ -73,7 +73,7 @@ export function BlogHeader() {
   }
 
   return (
-    <header className={scrolled ? "scrolled" : undefined}>
+    <header className={`blog-header${scrolled ? " scrolled" : ""}`}>
       <div className="wrap nav">
         <Link className="logo" href="/blog#app">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -112,7 +112,7 @@ export function BlogHeader() {
               </svg>
             )}
           </button>
-          <Link className="btn" href="/?join=1" id="join">
+          <Link className="btn join-button" href="/?join=1" id="join">
             Join
           </Link>
         </div>

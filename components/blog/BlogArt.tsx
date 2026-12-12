@@ -1,10 +1,10 @@
 const PALETTES = [
-  ["#0b8f6c", "#bff0df", "#10201c", "#ff7a52"],
-  ["#1d2430", "#f4c542", "#8fa3bf", "#fff"],
-  ["#e8653f", "#ffe3d3", "#3a1a12", "#ffd166"],
-  ["#c9dedb", "#0e8c8c", "#1f2d2c", "#fff"],
-  ["#4b3f8f", "#d9d2ff", "#17122f", "#5ee0b5"],
-  ["#f2c14e", "#2b2b2b", "#7a5b10", "#fff"],
+  ["#111", "#e6e6e6", "#f5f5f5", "#666"],
+  ["#222", "#d8d8d8", "#eee", "#777"],
+  ["#333", "#e2e2e2", "#f2f2f2", "#888"],
+  ["#111", "#d2d2d2", "#eaeaea", "#555"],
+  ["#444", "#dadada", "#f4f4f4", "#777"],
+  ["#222", "#cfcfcf", "#e8e8e8", "#666"],
 ] as const;
 
 const SHAPES: Record<string, (a: string, b: string, c: string) => string> = {

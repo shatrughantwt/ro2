@@ -1,4 +1,4 @@
-import type { Faq, Message, Order, OrderItem, Post, PostSection, Product } from "@/lib/types";
+import type { Faq, Message, Order, OrderItem, Post, PostContentBlock, PostSection, Product } from "@/lib/types";
 
 type Row = Record<string, unknown>;
 
@@ -16,6 +16,8 @@ export function mapPost(row: Row): Post {
     short: str(row.short),
     intro: Array.isArray(row.intro) ? (row.intro as string[]) : [],
     sections: Array.isArray(row.sections) ? (row.sections as PostSection[]) : [],
+    contentJson: Array.isArray(row.content_json) ? (row.content_json as PostContentBlock[]) : [],
+    coverImageUrl: str(row.cover_image_url),
     faqs: Array.isArray(row.faqs) ? (row.faqs as Faq[]) : [],
     icon: str(row.icon, "dumbbell") as Post["icon"],
     tone: num(row.tone),

@@ -33,11 +33,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <>
+    <div className="blog-admin-shell">
       <AdminNav email={admin.email} />
       <main className="wrap" style={{ paddingBlock: "32px 64px", minHeight: "70vh" }}>
         {children}
       </main>
-    </>
+    </div>
   );
 }
