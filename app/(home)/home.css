@@ -209,8 +209,16 @@ nav.scrolled {
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 36px;
+  margin: 0;
+  padding: 0;
   list-style: none;
+}
+
+.nav-links > li {
+  display: flex;
+  align-items: center;
 }
 
 .nav-links a,
@@ -248,12 +256,19 @@ nav.scrolled {
 
 .nav-dropdown details {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .nav-dropdown summary,
 .mobile-services-dropdown summary {
   cursor: pointer;
   list-style: none;
+}
+
+.nav-dropdown summary {
+  display: inline-flex;
+  align-items: center;
 }
 
 .nav-dropdown summary::-webkit-details-marker,

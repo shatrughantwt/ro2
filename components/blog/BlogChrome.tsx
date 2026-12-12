@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/site";
 
 const LINKS = [
@@ -15,7 +15,9 @@ export function BlogHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [dark, setDark] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("Home");
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const syncActiveLink = () => {
@@ -59,6 +61,22 @@ export function BlogHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+    };
+  }, [menuOpen]);
+
   function toggleTheme() {
     const root = document.documentElement;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -73,26 +91,41 @@ export function BlogHeader() {
   }
 
   return (
-    <header className={`blog-header${scrolled ? " scrolled" : ""}`}>
+    <header ref={headerRef} className={`blog-header${scrolled ? " scrolled" : ""}${menuOpen ? " menu-open" : ""}`}>
       <div className="wrap nav">
         <Link className="logo" href="/blog#app">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo.svg" alt="" aria-hidden="true" />
           Shape Squad
         </Link>
-        <nav aria-label="Main">
+        <nav id="blog-mobile-menu" className={menuOpen ? "mobile-open" : undefined} aria-label="Main">
           {LINKS.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               aria-current={activeLink === link.label ? "page" : undefined}
-              onClick={() => setActiveLink(link.label)}
+              onClick={() => { setActiveLink(link.label); setMenuOpen(false); }}
             >
               {link.label}
             </Link>
           ))}
+          <Link className="btn mobile-nav-join mobile-join-link" href="/?join=1" onClick={() => setMenuOpen(false)}>
+            Join
+          </Link>
         </nav>
         <div className="actions">
+          <button
+            className="mobile-menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="blog-mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
           <button
             className="icon-btn"
             id="theme"
