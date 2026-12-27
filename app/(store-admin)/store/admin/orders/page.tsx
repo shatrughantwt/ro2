@@ -4,6 +4,8 @@ import { getOrders } from "@/lib/data/orders";
 import type { Order } from "@/lib/types";
 import { formatDateTime, formatINR } from "@/lib/utils";
 import { CardSelect } from "@/components/ui/CardSelect";
+import { getAdminUser, canManageRole } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +16,8 @@ export default async function AdminOrdersPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  const admin = await getAdminUser();
+  if (!admin || !canManageRole(admin.profile.role, "shop")) redirect("/admin?access=denied");
   const params = await searchParams;
   let orders: Order[] = [];
   let loadError = "";

@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { getProductsForAdmin } from "@/lib/data/products";
 import { getOrderStats } from "@/lib/data/orders";
+import { getAdminUser, canManageRole } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
 export default async function StoreAdminDashboardPage() {
+  const admin = await getAdminUser();
+  if (!admin || !canManageRole(admin.profile.role, "shop")) redirect("/admin?access=denied");
   const [products, orders] = await Promise.all([getProductsForAdmin(), getOrderStats()]);
   const activeProducts = products.filter((product) => product.active).length;
   return (

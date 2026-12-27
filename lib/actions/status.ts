@@ -2,14 +2,14 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/auth";
+import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
 const ORDER_STATUSES = ["new", "confirmed", "packed", "delivered", "cancelled"];
 const MESSAGE_STATUSES = ["new", "read", "archived"];
 
 export async function updateOrderStatus(formData: FormData) {
-  await requireAdmin();
+  await requireRole("shop");
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
   if (!id || !ORDER_STATUSES.includes(status)) redirect("/store/admin/orders");
@@ -29,7 +29,7 @@ export async function updateOrderStatus(formData: FormData) {
 }
 
 export async function updateMessageStatus(formData: FormData) {
-  await requireAdmin();
+  await requireRole("gym");
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
   if (!id || !MESSAGE_STATUSES.includes(status)) redirect("/admin/messages");

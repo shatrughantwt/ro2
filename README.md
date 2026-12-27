@@ -13,8 +13,11 @@ content, orders and enquiries.
 | `/store` | Storefront: hero slider, category strip, audience filters and catalog |
 | `/store/[slug]` | Product detail with size/quantity and add-ons |
 | `/store/checkout` | Cash-on-delivery / store-pickup order request |
-| `/login` | Supabase email + password login for admins |
-| `/admin` | Blog admin dashboard (posts and message counts) |
+| `/admin/login` | Supabase email + password login for admins |
+| `/admin` | Central dashboard for gym, blog and shop activity |
+| `/admin/gym`, `/admin/media` | Manage gym media, testimonials and shared media uploads |
+| `/admin/posts`, `/admin/new`, `/admin/edit/[id]` | Search, write and edit blog stories |
+| `/admin/users`, `/admin/settings` | Manage administrator roles and account security |
 | `/admin/new`, `/admin/edit/[id]` | Create and edit posts |
 | `/admin/messages` | View and update contact enquiries |
 | `/store/admin` | Separate store dashboard (products and order counts) |
@@ -86,14 +89,15 @@ Supabase is not configured, so the pages render before the database is running.
 
 1. Create a Supabase project and link it: `npx supabase link --project-ref <ref>`.
 2. Push the schema: `npx supabase db push`.
-3. Add an admin user in the Supabase dashboard (Authentication → Users), then set
-   `profiles.is_admin = true` for that user in the Table Editor.
+3. Add a user in the Supabase dashboard (Authentication → Users), then set their profile to
+   `role = 'super_admin'`, `active = true` and `is_admin = true` in the Table Editor.
 4. Set these environment variables in your host (Vercel/Netlify/etc.):
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://<project>.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
 NEXT_PUBLIC_SITE_URL=https://your-domain.example
+SUPABASE_SERVICE_ROLE_KEY=<server-only key, needed to invite admins>
 ```
 
 5. Deploy with `npm run build`.
@@ -118,14 +122,16 @@ npm run db:env      # write .env.local and create/repair the local admin
 
 | Table | Purpose | Access |
 | --- | --- | --- |
-| `profiles` | One row per auth user, `is_admin` flag | own row + admins |
+| `profiles` | One row per auth user, role and active status | own row + super admins |
 | `posts` | Blog articles (JSON sections/FAQs) | public when published, admins manage |
 | `products` | Store catalog | public when active, admins manage |
 | `orders` | COD/pickup order requests | insert-only public, admins read/update |
 | `messages` | Contact form enquiries | insert-only public, admins read/update |
 
-Row Level Security is enabled on every table. `public.is_admin()` is a security-definer helper used
-by the policies.
+Row Level Security is enabled on every table. The central admin supports `super_admin`,
+`blog_editor`, `shop_manager`, and `gym_editor` roles. `public.can_manage()` enforces module access
+inside Supabase policies as well as in server actions. Keep `SUPABASE_SERVICE_ROLE_KEY` on the
+server only; it is used for admin invitations and role assignments.
 
 ## Notes
 

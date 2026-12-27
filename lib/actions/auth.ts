@@ -40,7 +40,7 @@ export async function logoutAction() {
     await supabase.auth.signOut();
   }
   revalidatePath("/", "layout");
-  redirect("/login");
+  redirect("/admin/login");
 }
 
 export async function logoutStoreAction() {
@@ -49,5 +49,5 @@ export async function logoutStoreAction() {
     await supabase.auth.signOut();
   }
   revalidatePath("/", "layout");
-  redirect("/store/login");
+  redirect("/admin/login");
 }

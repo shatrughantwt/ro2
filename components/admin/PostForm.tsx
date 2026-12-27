@@ -84,7 +84,7 @@ export function PostForm({ post }: { post?: Post }) {
           {state.error ? <p className="err" role="alert">{state.error}</p> : null}
           <button className="btn" type="submit" name="published" value="on" disabled={pending}>{pending ? "Saving…" : "Publish"}</button>
           <button className="btn ghost" type="submit" name="published" value="off" disabled={pending}>Save draft</button>
-          <Link className="btn ghost" href="/admin">Cancel</Link>
+          <Link className="btn ghost" href="/admin/posts">Cancel</Link>
           {post?.published ? <Link className="story-preview-link" href={`/blog/${post.slug}`} target="_blank">Preview live story ↗</Link> : null}
         </div>
       </aside>

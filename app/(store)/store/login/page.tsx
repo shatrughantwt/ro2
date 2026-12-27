@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LoginForm } from "@/components/admin/LoginForm";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Store admin sign in | Shape Squad",
@@ -13,10 +13,5 @@ export default async function StoreLoginPage({
 }) {
   const params = await searchParams;
   const next = params.next?.startsWith("/") && !params.next.startsWith("//") ? params.next : "/store/admin";
-
-  return (
-    <main className="store-admin-login-page">
-      <LoginForm next={next} audience="store" />
-    </main>
-  );
+  redirect(`/admin/login?next=${encodeURIComponent(next)}`);
 }

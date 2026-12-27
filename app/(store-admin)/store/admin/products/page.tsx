@@ -2,10 +2,14 @@ import Link from "next/link";
 import { deleteProduct } from "@/lib/actions/products";
 import { getProductsForAdmin } from "@/lib/data/products";
 import { formatINR } from "@/lib/utils";
+import { getAdminUser, canManageRole } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminProductsPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const admin = await getAdminUser();
+  if (!admin || !canManageRole(admin.profile.role, "shop")) redirect("/admin?access=denied");
   const [products, params] = await Promise.all([getProductsForAdmin(), searchParams]);
   return (
     <div className="store-admin-dashboard store-admin adm">

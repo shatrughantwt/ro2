@@ -4,6 +4,8 @@ import { getMessages } from "@/lib/data/messages";
 import type { Message } from "@/lib/types";
 import { formatDateTime } from "@/lib/utils";
 import { CardSelect } from "@/components/ui/CardSelect";
+import { getAdminUser, canManageRole } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +16,8 @@ export default async function AdminMessagesPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  const admin = await getAdminUser();
+  if (!admin || !canManageRole(admin.profile.role, "gym")) redirect("/admin?access=denied");
   const params = await searchParams;
   let messages: Message[] = [];
   let loadError = "";

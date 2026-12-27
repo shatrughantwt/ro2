@@ -9,6 +9,7 @@ import { RevealEffects, TiltManager } from "@/components/home/RevealEffects";
 import { SiteNav } from "@/components/home/SiteNav";
 import { StatCounters } from "@/components/home/StatCounters";
 import { SITE } from "@/lib/site";
+import { getGymMedia, getTestimonials } from "@/lib/data/gym";
 
 const PROGRAMS = [
   {
@@ -108,6 +109,11 @@ export default async function HomePage({
   searchParams: Promise<{ join?: string }>;
 }) {
   const params = await searchParams;
+  let gymMedia: Awaited<ReturnType<typeof getGymMedia>> = [];
+  let testimonials: Awaited<ReturnType<typeof getTestimonials>> = [];
+  try { [gymMedia, testimonials] = await Promise.all([getGymMedia(), getTestimonials()]); } catch { /* Keep the home page available before the gym content migration is applied. */ }
+  const facilityMedia = gymMedia.filter((item) => item.visible);
+  const memberStories = testimonials.filter((item) => item.visible);
 
   return (
     <>
@@ -318,22 +324,26 @@ export default async function HomePage({
             See the <span className="accent">Space.</span>
           </h2>
           <div className="showcase-grid">
-            {[
+            {(facilityMedia.length ? facilityMedia : [
               ["/images/hero.png", "Shape Squad Training Floor", "Training Floor", "State-of-the-art equipment"],
               ["/images/gym_weights.png", "Weight Training Zone", "Weight Zone", "Full dumbbell & barbell setup"],
               ["/images/gym_cardio.png", "Cardio Zone", "Cardio Zone", "Treadmills, bikes & more"],
-            ].map(([src, alt, title, caption]) => (
-              <div className="showcase-item reveal-3d" key={title}>
-                <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 33vw" />
-                <div className="showcase-caption">
-                  <h3>{title}</h3>
-                  <p>{caption}</p>
-                </div>
-              </div>
-            ))}
+            ] as const).map((item, index) => {
+              const title = "title" in item ? item.title : item[2];
+              const src = "url" in item ? item.url : item[0];
+              const alt = "altText" in item ? item.altText : item[1];
+              const caption = "caption" in item ? item.caption : item[3];
+              const type = "mediaType" in item ? item.mediaType : "image";
+              return <div className="showcase-item reveal-3d" key={`${title}-${index}`}>
+                {type === "video" ? <video src={src} aria-label={alt || title} controls muted playsInline /> : <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 33vw" unoptimized={src.startsWith("http")} />}
+                <div className="showcase-caption"><h3>{title}</h3><p>{caption}</p></div>
+              </div>;
+            })}
           </div>
         </div>
       </section>
+
+      {memberStories.length ? <section id="testimonials" className="gym-testimonials"><div className="container"><div className="section-label reveal">Member Stories</div><h2 className="reveal">Real people. <span className="accent">Real progress.</span></h2><div className="gym-testimonial-grid">{memberStories.map((item) => <article className="gym-testimonial-card reveal-3d" key={item.id}>{item.imageUrl ? <Image src={item.imageUrl} alt="" width={64} height={64} unoptimized={item.imageUrl.startsWith("http")}/> : <span className="gym-quote-mark" aria-hidden="true">“</span>}<blockquote>{item.quote}</blockquote><strong>{item.name}</strong>{item.detail ? <small>{item.detail}</small> : null}</article>)}</div></div></section> : null}
 
       <section id="membership">
         <div className="container">

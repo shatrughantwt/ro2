@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/auth";
+import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Faq, PostContentBlock, PostInline, PostSection } from "@/lib/types";
 import { readingMinutes, slugify } from "@/lib/utils";
@@ -21,8 +21,9 @@ function parseFaqs(value: string): Faq[] {
 }
 
 function allowedBlogImageUrl(value: string): boolean {
-  const root = `${SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public/blog-images/stories/`;
-  return Boolean(SUPABASE_URL) && new RegExp(`^${root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[a-f0-9-]+\\.(jpg|png|webp|gif)$`).test(value);
+  const base = SUPABASE_URL.replace(/\/$/, "");
+  const roots = [`${base}/storage/v1/object/public/site-media/blog/`, `${base}/storage/v1/object/public/blog-images/stories/`];
+  return Boolean(base) && roots.some((root) => new RegExp(`^${root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[a-f0-9-]+\\.(jpg|png|webp|gif)$`).test(value));
 }
 
 function parseRichContent(value: string): PostContentBlock[] | null {
@@ -101,7 +102,7 @@ async function uniqueSlug(base: string): Promise<string> {
 
 export async function savePost(_prev: PostFormState, formData: FormData): Promise<PostFormState> {
   try {
-    await requireAdmin();
+    await requireRole("blog");
   } catch {
     return { error: "Only Shape Squad admins can save posts." };
   }
@@ -169,22 +170,24 @@ export async function savePost(_prev: PostFormState, formData: FormData): Promis
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
     revalidatePath("/admin");
+    revalidatePath("/admin/posts");
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Could not save the post." };
   }
 
-  redirect("/admin");
+  redirect("/admin/posts");
 }
 
 export async function deletePost(formData: FormData) {
-  await requireAdmin();
+  await requireRole("blog");
   const id = String(formData.get("id") ?? "");
-  if (!id) redirect("/admin");
+  if (!id) redirect("/admin/posts");
 
   const supabase = await createClient();
   const { error } = await supabase.from("posts").delete().eq("id", id);
   revalidatePath("/blog");
   revalidatePath("/admin");
-  if (error) redirect(`/admin?error=${encodeURIComponent(error.message)}`);
-  redirect("/admin");
+  revalidatePath("/admin/posts");
+  if (error) redirect(`/admin/posts?error=${encodeURIComponent(error.message)}`);
+  redirect("/admin/posts");
 }

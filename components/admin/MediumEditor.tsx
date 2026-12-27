@@ -139,13 +139,14 @@ export function MediumEditor({ initialContent, initialCoverUrl = "" }: { initial
     }
     setUploading(kind);
     try {
-      const { data, error: uploadError } = await supabase.storage.from("blog-images").upload(uploadPath(file), file, {
+      const mediaPath = `blog/${uploadPath(file).replace(/^stories\//, "")}`;
+      const { data, error: uploadError } = await supabase.storage.from("site-media").upload(mediaPath, file, {
         cacheControl: "3600",
         contentType: file.type,
         upsert: false,
       });
       if (uploadError) throw uploadError;
-      const { data: publicFile } = supabase.storage.from("blog-images").getPublicUrl(data.path);
+      const { data: publicFile } = supabase.storage.from("site-media").getPublicUrl(data.path);
       if (kind === "cover") setCoverUrl(publicFile.publicUrl);
       else {
         const editor = editorRef.current;

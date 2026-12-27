@@ -2,14 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth";
+import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { slugify } from "@/lib/utils";
 
 export type ProductFormState = { error?: string };
 
 export async function saveProduct(_prev: ProductFormState, formData: FormData): Promise<ProductFormState> {
-  try { await requireAdmin(); } catch { return { error: "Only Shape Squad admins can manage products." }; }
+  try { await requireRole("shop"); } catch { return { error: "Your admin role cannot manage products." }; }
 
   const id = String(formData.get("id") ?? "").trim();
   const name = String(formData.get("name") ?? "").trim();
@@ -46,7 +46,7 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
 }
 
 export async function deleteProduct(formData: FormData) {
-  await requireAdmin();
+  await requireRole("shop");
   const id = String(formData.get("id") ?? "");
   if (!id) redirect("/store/admin/products");
   const supabase = await createClient();
