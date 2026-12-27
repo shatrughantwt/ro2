@@ -1,8 +1,7 @@
 # Shape Squad — Next.js + Supabase
 
 The Shape Squad gym site, blog and store rebuilt as a Next.js App Router app with Supabase for
-content, orders and enquiries. The original static site is kept in [`legacy/`](./legacy) as a
-reference.
+content, orders and enquiries.
 
 ## What's inside
 
@@ -79,8 +78,8 @@ npm run db:reset     # re-applies migrations and supabase/seed.sql
 npm run db:env
 ```
 
-Seed content is generated from the legacy site by `node scripts/generate-seed.mjs`, which writes
-`lib/seed-data.ts` and `supabase/seed.sql`. The app also falls back to `lib/seed-data.ts` if
+Seed content is generated from the source data in `scripts/data/` by
+`node scripts/generate-seed.mjs`, which writes `lib/seed-data.ts` and `supabase/seed.sql`. The app also falls back to `lib/seed-data.ts` if
 Supabase is not configured, so the pages render before the database is running.
 
 ## Hosting with Supabase
@@ -130,7 +129,6 @@ by the policies.
 
 ## Notes
 
-- The legacy static site in `legacy/` still works on its own and is not part of the Next build.
 - Existing brand/contact details (phone, WhatsApp, AED membership pricing) were carried over from
   the original site. Update `lib/site.ts` and the membership section in `app/(home)/page.tsx` if
   those should change.
