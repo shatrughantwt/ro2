@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { poppins } from "@/lib/fonts";
-import { BlogFooter, BlogHeader } from "@/components/blog/BlogChrome";
 import "./blog.css";
 import "../card-select.css";
 
@@ -21,9 +20,7 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={poppins.variable}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <BlogHeader />
         {children}
-        <BlogFooter />
       </body>
     </html>
   );
